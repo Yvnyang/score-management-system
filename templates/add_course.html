@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>新增课程</title>
+    <style>
+        form {width: 400px; margin: 50px auto;}
+        .form-group {margin:15px 0;}
+        label {display:inline-block; width:80px;}
+        input {width:200px; padding:5px;}
+        button {padding:8px 20px; background:#4CAF50; color:#fff; border:none; border-radius:3px; cursor:pointer;}
+        .back {color:blue; text-decoration:none; margin-left:20px;}
+        .flash {color:red; text-align:center;}
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">新增课程</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<p class="flash">{{ messages[0] }}</p>{% endif %}
+    {% endwith %}
+    <form method="post">
+        <div class="form-group">
+            <label>课程名称：</label>
+            <input type="text" name="course_name" required>
+        </div>
+        <div style="text-align:center">
+            <button type="submit">添加课程</button>
+            <a href="{{ url_for('course_manage') }}" class="back">返回课程管理</a>
+        </div>
+    </form>
+</body>
+</html>

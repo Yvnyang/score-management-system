@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>教师首页</title>
+    <style>
+        body{text-align:center;margin-top:50px;}
+        a{display:inline-block;margin:10px;padding:10px 20px;background:#2196F3;color:#fff;text-decoration:none;border-radius:4px;}
+    </style>
+</head>
+<body>
+    <h2>欢迎您，教师 {{ name }}</h2>
+    <div>
+        <a href="{{ url_for('score_input') }}">录入成绩</a>
+        <a href="{{ url_for('score_list_teacher') }}">查看/管理成绩</a>
+        <a href="{{ url_for('student_list_teacher') }}">学生列表</a>
+    </div>
+    <div style="margin-top:20px;">
+        <a href="{{ url_for('modify_pwd') }}">修改密码</a>
+        <a href="{{ url_for('logout') }}" style="background:#f44336;">退出登录</a>
+    </div>
+</body>
+</html>

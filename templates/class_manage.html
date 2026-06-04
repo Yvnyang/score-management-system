@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>班级成绩管理</title>
+    <style>
+        body{text-align:center;}
+        table{border-collapse:collapse;width:90%;margin:20px auto;}
+        th,td{border:1px solid #999;padding:8px;}
+        .btn{display:inline-block;padding:5px 10px;background:#2196F3;color:#fff;text-decoration:none;border-radius:3px;margin:0 5px;}
+        .tip{margin:10px 0;}
+    </style>
+</head>
+<body>
+    <h2>班级成绩管理</h2>
+    <div class="tip">
+        <form method="get" style="display:inline-block;">
+            选择班级：
+            <select name="selected_class">
+                <option value="">全部班级</option>
+                {% for c in class_list %}
+                <option value="{{ c }}" {% if selected_class==c %}selected{% endif %}>{{ c }}</option>
+                {% endfor %}
+            </select>
+
+            选择课程：
+            <select name="course_id">
+                <option value="">全部课程</option>
+                {% for c in courses %}
+                <option value="{{ c.id }}" {% if selected_course_id==c.id|string %}selected{% endif %}>{{ c.course_name }}</option>
+                {% endfor %}
+            </select>
+
+            排序：
+            <select name="sort_type">
+                <option value="id" {% if sort_type=='id' %}selected{% endif %}">按学号</option>
+                <option value="score_desc" {% if sort_type=='score_desc' %}selected{% endif %}">分数降序</option>
+            </select>
+            <button type="submit">查询</button>
+        </form>
+        <a href="{{ url_for('export_score') }}" class="btn">导出成绩Excel</a>
+        <a href="{{ url_for('batch_score_input') }}" class="btn">批量录入成绩</a>
+    </div>
+
+    <div class="tip">
+        总条数：{{ total }}
+        平均分：{{ avg_score }}
+        最高分：{{ max_score }}
+        最低分：{{ min_score }}
+        及格率：{{ pass_rate }}%
+    </div>
+
+    <table>
+        <tr>
+            <th>学号</th>
+            <th>姓名</th>
+            <th>班级</th>
+            <th>课程</th>
+            <th>分数</th>
+            <th>操作</th>
+        </tr>
+        {% for item in score_data %}
+        <tr style="{% if item.score < 60 %}background:#ffcccc;{% endif %}">
+            <td>{{ item.student_id }}</td>
+            <td>{{ item.student_name }}</td>
+            <td>{{ item.class_name }}</td>
+            <td>{{ item.course_name }}</td>
+            <td>{{ item.score }}</td>
+            <td>
+                <a href="{{ url_for('edit_score', sid=item.id) }}" class="btn">修改</a>
+                <a href="{{ url_for('del_score', sid=item.id) }}" class="btn" style="background:red" onclick="return confirm('确定删除该成绩？')">删除</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('admin_home') }}" class="btn">返回管理员首页</a>
+</body>
+</html>

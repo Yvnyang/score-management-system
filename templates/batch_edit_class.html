@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>批量修改班级</title>
+    <style>
+        table {border-collapse:collapse; width:700px; margin:20px auto;}
+        th,td {border:1px solid #ccc; padding:8px; text-align:center;}
+        .box {width:700px; margin:20px auto; text-align:center;}
+        .flash {color:red; text-align:center;}
+        input {padding:5px; width:200px;}
+        button {padding:6px 15px; background:#4CAF50; color:#fff; border:none; border-radius:3px; cursor:pointer;}
+        .back {color:blue; text-decoration:none; margin-left:15px;}
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">批量修改用户班级</h2>
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}<p class="flash">{{ messages[0] }}</p>{% endif %}
+    {% endwith %}
+    <form method="post">
+        <div class="box">
+            <label>设置新班级名称：</label>
+            <input type="text" name="new_class" placeholder="请输入新班级" required>
+            <button type="submit">批量修改</button>
+            <a href="{{ url_for('user_list') }}" class="back">返回用户列表</a>
+        </div>
+        <table>
+            <tr>
+                <th>选择</th>
+                <th>ID</th>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>当前班级</th>
+            </tr>
+            {% for user in users %}
+            <tr>
+                <td><input type="checkbox" name="user_ids" value="{{ user.id }}"></td>
+                <td>{{ user.id }}</td>
+                <td>{{ user.username }}</td>
+                <td>
+                    {% if user.role == 1 %}教师
+                    {% else %}学生
+                    {% endif %}
+                </td>
+                <td>{{ user.class_name }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </form>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>课程管理</title>
+    <style>
+        .menu {margin-top:30px; text-align:center;}
+        .menu a {display:inline-block; padding:10px 20px; margin:0 10px; background:#4CAF50; color:#fff; text-decoration:none; border-radius:5px;}
+        .back {display:block; text-align:center; margin-top:30px; color:blue; text-decoration:none;}
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">课程管理功能区</h2>
+    <div class="menu">
+        <a href="{{ url_for('add_course') }}">新增课程</a>
+        <a href="{{ url_for('course_list') }}">课程列表 / 编辑 / 分配教师</a>
+    </div>
+    <a href="{{ url_for('admin_home') }}" class="back">返回管理员首页</a>
+</body>
+</html>

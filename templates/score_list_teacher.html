@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我的课程成绩</title>
+    <style>
+        body{text-align:center;}
+        table{border-collapse:collapse;width:80%;margin:20px auto;}
+        th,td{border:1px solid #999;padding:8px;}
+        a{text-decoration:none;}
+        .edit{color:#0066cc;}
+        .del{color:red;margin-left:10px;}
+    </style>
+</head>
+<body>
+    <h2>我授课课程成绩列表</h2>
+    <table>
+        <tr>
+            <th>课程名称</th>
+            <th>学生姓名</th>
+            <th>班级</th>
+            <th>分数</th>
+            <th>操作</th>
+        </tr>
+        {% for item in score_data %}
+        <tr style="{% if item.score < 60 %}background:#ffcccc;{% endif %}">
+            <td>{{ item.course }}</td>
+            <td>{{ item.student }}</td>
+            <td>{{ item.class }}</td>
+            <td>{{ item.score }}</td>
+            <td>
+                <a href="{{ url_for('teacher_edit_score', sid=item.id) }}" class="edit">修改</a>
+                <a href="{{ url_for('teacher_del_score', sid=item.id) }}" class="del" onclick="return confirm('确定删除？')">删除</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('teacher_home') }}">返回教师首页</a>
+</body>
+</html>

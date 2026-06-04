@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>学生列表</title>
+    <style>
+        table {border-collapse:collapse; width:500px; margin:30px auto;}
+        th,td {border:1px solid #ccc; padding:8px; text-align:center;}
+        .back {display:block; text-align:center; margin-top:20px; color:blue; text-decoration:none;}
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">全体学生列表</h2>
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>用户名</th>
+            <th>班级</th>
+        </tr>
+        {% for s in students %}
+        <tr>
+            <td>{{ s.id }}</td>
+            <td>{{ s.username }}</td>
+            <td>{{ s.class_name }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('teacher_home') }}" class="back">返回教师首页</a>
+</body>
+</html>

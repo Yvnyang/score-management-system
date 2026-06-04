@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>我授课班级成绩</title>
+    <style>
+        table {border-collapse:collapse; width:700px; margin:30px auto;}
+        th,td {border:1px solid #ccc; padding:8px; text-align:center;}
+        .back {display:block; text-align:center; margin-top:20px; color:blue; text-decoration:none; text-align:center;}
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center">我授课班级成绩</h2>
+    <table>
+        <tr>
+            <th>课程名称</th>
+            <th>学生姓名</th>
+            <th>所在班级</th>
+            <th>考试分数</th>
+        </tr>
+        {% for item in score_list %}
+        <tr>
+            <td>{{ item.course_name }}</td>
+            <td>{{ item.stu_name }}</td>
+            <td>{{ item.stu_class }}</td>
+            <td>{{ item.score }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+    <a href="{{ url_for('teacher_home') }}" class="back">返回教师首页</a>
+</body>
+</html>

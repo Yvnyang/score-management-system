@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>个人信息</title>
+    <style>
+        .box {width:400px; margin:50px auto; font-size:16px; line-height:2.2;}
+        .back {display:block; text-align:center; margin-top:20px; color:blue; text-decoration:none;}
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>个人信息</h2>
+        <p>账号ID：{{ user.id }}</p>
+        <p>用户名：{{ user.username }}</p>
+        <p>身份：学生</p>
+        <p>所在班级：{{ user.class_name }}</p>
+    </div>
+    <a href="{{ url_for('student_home') }}" class="back">返回学生首页</a>
+</body>
+</html>
